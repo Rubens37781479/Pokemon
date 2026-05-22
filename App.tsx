@@ -4,7 +4,6 @@ import {
   ActivityIndicator,
   FlatList,
   Image,
-  ImageBackground,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -80,6 +79,8 @@ const statLabels: Record<string, string> = {
   'special-defense': 'S.Def',
   speed: 'Spe',
 };
+
+const masterBallImage = require('./assets/masterball.png');
 
 export default function App() {
   const [query, setQuery] = useState('');
@@ -510,19 +511,48 @@ export default function App() {
             {renderDetailScreen()}
           </ScrollView>
         ) : (
-          <ImageBackground
-            source={require('./assets/pokemon-background.webp')}
-            style={styles.backgroundImage}
-            resizeMode="cover"
-          >
-            <ScrollView
-              style={styles.scroll}
-              contentContainerStyle={styles.searchScrollContent}
-              keyboardShouldPersistTaps="handled"
-            >
-              {renderSearchScreen()}
-            </ScrollView>
-          </ImageBackground>
+          <View style={styles.pokedexBackdrop}>
+            <View style={styles.pokedexTopBar}>
+              <View style={styles.pokedexLens}>
+                <View style={styles.pokedexLensShine} />
+              </View>
+              <View style={[styles.pokedexLight, styles.redLight]} />
+              <View style={[styles.pokedexLight, styles.yellowLight]} />
+              <View style={[styles.pokedexLight, styles.greenLight]} />
+            </View>
+
+            <View style={styles.pokedexScreenFrame}>
+              <View style={styles.pokedexScreenGlow} />
+              <Image source={masterBallImage} style={styles.masterBallWatermark} resizeMode="contain" />
+              <View style={styles.scanlineOne} />
+              <View style={styles.scanlineTwo} />
+              <View style={styles.gridLineVertical} />
+              <View style={styles.gridLineHorizontal} />
+              <ScrollView
+                style={styles.scroll}
+                contentContainerStyle={styles.searchScrollContent}
+                keyboardShouldPersistTaps="handled"
+              >
+                {renderSearchScreen()}
+              </ScrollView>
+            </View>
+
+            <View style={styles.pokedexBottomControls}>
+              <View style={styles.controlPad}>
+                <View style={styles.controlPadVertical} />
+                <View style={styles.controlPadHorizontal} />
+              </View>
+              <View style={styles.controlButtonRow}>
+                <View style={styles.controlButtonBlue} />
+                <View style={styles.controlButtonGreen} />
+              </View>
+              <View style={styles.speakerLines}>
+                <View style={styles.speakerLine} />
+                <View style={styles.speakerLine} />
+                <View style={styles.speakerLine} />
+              </View>
+            </View>
+          </View>
         )}
       </View>
     </SafeAreaView>
@@ -532,17 +562,199 @@ export default function App() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#9d3d08',
+    backgroundColor: '#6d1116',
   },
   bg: {
     flex: 1,
-    backgroundColor: '#9d3d08',
+    backgroundColor: '#6d1116',
   },
   scroll: {
     flex: 1,
   },
-  backgroundImage: {
+  pokedexBackdrop: {
     flex: 1,
+    backgroundColor: '#b91f2d',
+    paddingHorizontal: 14,
+    paddingTop: 16,
+    paddingBottom: 14,
+  },
+  pokedexTopBar: {
+    minHeight: 86,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    borderTopLeftRadius: 18,
+    borderTopRightRadius: 18,
+    backgroundColor: '#d6323f',
+    borderBottomWidth: 6,
+    borderBottomColor: '#7f131b',
+    shadowColor: '#000',
+    shadowOpacity: 0.28,
+    shadowOffset: { width: 0, height: 8 },
+    shadowRadius: 18,
+    elevation: 8,
+  },
+  pokedexLens: {
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    borderWidth: 5,
+    borderColor: '#edf7ff',
+    backgroundColor: '#4fc3f7',
+    marginRight: 18,
+    shadowColor: '#8ee8ff',
+    shadowOpacity: 0.9,
+    shadowOffset: { width: 0, height: 0 },
+    shadowRadius: 14,
+  },
+  pokedexLensShine: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: 'rgba(255,255,255,0.86)',
+    marginLeft: 10,
+    marginTop: 8,
+  },
+  pokedexLight: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 2,
+    borderColor: '#5a0c12',
+    marginRight: 9,
+  },
+  redLight: {
+    backgroundColor: '#ff4d5b',
+  },
+  yellowLight: {
+    backgroundColor: '#ffd45a',
+  },
+  greenLight: {
+    backgroundColor: '#54d86d',
+  },
+  pokedexScreenFrame: {
+    flex: 1,
+    marginTop: 14,
+    borderRadius: 20,
+    borderWidth: 8,
+    borderColor: '#6f1118',
+    backgroundColor: '#111f28',
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOpacity: 0.34,
+    shadowOffset: { width: 0, height: 16 },
+    shadowRadius: 26,
+    elevation: 12,
+  },
+  pokedexScreenGlow: {
+    position: 'absolute',
+    left: -40,
+    top: -70,
+    width: 260,
+    height: 260,
+    borderRadius: 130,
+    backgroundColor: 'rgba(63, 211, 211, 0.22)',
+  },
+  masterBallWatermark: {
+    position: 'absolute',
+    right: -34,
+    bottom: -22,
+    width: 210,
+    height: 210,
+    opacity: 0.18,
+  },
+  scanlineOne: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: '30%',
+    height: 2,
+    backgroundColor: 'rgba(114, 232, 228, 0.18)',
+  },
+  scanlineTwo: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: '62%',
+    height: 2,
+    backgroundColor: 'rgba(114, 232, 228, 0.12)',
+  },
+  gridLineVertical: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: '18%',
+    width: 2,
+    backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  gridLineHorizontal: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: '18%',
+    height: 2,
+    backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  pokedexBottomControls: {
+    minHeight: 92,
+    marginTop: 14,
+    borderRadius: 18,
+    backgroundColor: '#a81723',
+    borderWidth: 3,
+    borderColor: '#7f131b',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+  },
+  controlPad: {
+    width: 66,
+    height: 66,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  controlPadVertical: {
+    position: 'absolute',
+    width: 20,
+    height: 64,
+    borderRadius: 6,
+    backgroundColor: '#202632',
+  },
+  controlPadHorizontal: {
+    position: 'absolute',
+    width: 64,
+    height: 20,
+    borderRadius: 6,
+    backgroundColor: '#202632',
+  },
+  controlButtonRow: {
+    flexDirection: 'row',
+    gap: 14,
+  },
+  controlButtonBlue: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: '#2a75bb',
+    borderWidth: 3,
+    borderColor: '#173b62',
+  },
+  controlButtonGreen: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: '#38b764',
+    borderWidth: 3,
+    borderColor: '#1f6d3b',
+  },
+  speakerLines: {
+    width: 74,
+  },
+  speakerLine: {
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#5d0d13',
+    marginVertical: 4,
   },
   searchScrollContent: {
     flexGrow: 1,
